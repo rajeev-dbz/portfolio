@@ -1,0 +1,8 @@
+anchor_id,fault_mode,severity,flow_L_min,k_tim_W_mK,W_ch_mm,t_foul_mm,wall_s,T_max_C,T_mean_C,T_out_C,dP_Pa,R_th_K_W,mass_err_pct,energy_err_pct,dT_vs_healthy_K,ddP_vs_healthy_Pa
+healthy_ref,healthy,none,1.5,5.0,0.8,0.0,19.29,56.4014,53.573,39.8155,219.246,0.042803,0.0,0.0083,0.0,0.0
+fault_tim_mild,tim,mild,1.5,2.5,0.8,0.0,18.83,60.3032,57.602,39.8155,219.246,0.050606,0.0,0.0083,3.9018,0.0
+fault_tim_severe,tim,severe,1.5,1.0,0.8,0.0,18.79,72.069,69.6904,39.8155,219.246,0.074138,0.0,0.0082,15.6676,0.0
+fault_fouling_mild,fouling,mild,1.5,5.0,0.65,0.075,17.33,57.4125,55.2808,39.3642,383.613,0.044825,0.0,0.0041,1.0111,164.367
+fault_fouling_severe,fouling,severe,1.5,5.0,0.5,0.15,12.79,57.9205,56.351,38.9128,787.469,0.045841,0.0,0.0027,1.5191,568.223
+fault_flow_drop_mild,flow_drop,mild,1.0,5.0,0.8,0.0,20.99,59.0157,55.7784,42.2228,140.142,0.048031,0.0,0.0138,2.6143,-79.104
+fault_flow_drop_severe,flow_drop,severe,0.5,5.0,0.8,0.0,24.39,65.5233,61.09,49.4431,66.984,0.061047,0.0,0.0315,9.1219,-152.262
