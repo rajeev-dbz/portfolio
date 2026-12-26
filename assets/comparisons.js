@@ -1,8 +1,22 @@
 function comparisonSafe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function formatInlineMath(value){
+ let s=comparisonSafe(value);
+ for(let i=0;i<3&&s.includes('_{');i++)s=s.replace(/_{([^{}]+)}/g,'<sub>$1</sub>');
+ for(let i=0;i<3&&s.includes('^{');i++)s=s.replace(/\^{([^{}]+)}/g,'<sup>$1</sup>');
+ return s;
+}
+function formatMathExpr(value){
+ let s=formatInlineMath(value);
+ for(let i=0;i<4&&s.includes('\\frac{');i++){s=s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,'<span class="math-frac"><span class="math-num">$1</span><span class="math-den">$2</span></span>');}
+ for(let i=0;i<4&&s.includes('\\sqrt{');i++){s=s.replace(/\\sqrt\{([^{}]+)\}/g,'<span class="math-sqrt"><span class="math-rad">√</span><span class="math-radicand">$1</span></span>');}
+ s=s.replace(/([A-Za-zΔστρμλε])_([A-Za-z0-9,]+)/g,'$1<sub>$2</sub>');
+ s=s.replace(/ - /g,' − ').replace(/;\s+/g,'<span class="math-sep"></span>');
+ return s;
+}
 // Optional table.section places a table directly under the image section with the same title.
 function comparisonArticles(tables,prefix){
- const safe=comparisonSafe;
- return tables.map((table,index)=>`<article class="comparison-block"><h3 id="${prefix}-${index}">${safe(t(table.title))}</h3><p class="comparison-context">${safe(t(table.context))}</p>${table.explanation?`<p class="comparison-explanation">${safe(t(table.explanation))}</p>`:''}<div class="comparison-scroll" role="region" aria-labelledby="${prefix}-${index}" tabindex="0"><table><thead><tr>${table.columns.map(column=>`<th scope="col">${safe(t(column))}</th>`).join('')}</tr></thead><tbody>${table.rows.map((row,i)=>`<tr class="${i===table.referenceRow?'comparison-reference':''}">${row.map((cell,j)=>j===0?`<th scope="row">${safe(t(String(cell)))}${i===table.referenceRow?`<small>${t('Reference case')}</small>`:''}</th>`:`<td>${safe(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${table.formula?`<div class="image-formula comparison-formula"><strong>${t('Related formula')}</strong><code>${safe(table.formula)}</code>${table.formulaSymbols?`<p>${safe(table.formulaSymbols)}</p>`:''}</div>`:''}<p class="comparison-insight">${safe(t(table.insight))}</p><small class="comparison-source">${t('Source')}: ${safe(table.source)}</small></article>`).join('');
+ const safe=comparisonSafe,im=formatInlineMath;
+ return tables.map((table,index)=>`<article class="comparison-block"><h3 id="${prefix}-${index}">${safe(t(table.title))}</h3><p class="comparison-context">${im(t(table.context))}</p>${table.explanation?`<p class="comparison-explanation">${im(t(table.explanation))}</p>`:''}<div class="comparison-scroll" role="region" aria-labelledby="${prefix}-${index}" tabindex="0"><table><thead><tr>${table.columns.map(column=>`<th scope="col">${im(t(column))}</th>`).join('')}</tr></thead><tbody>${table.rows.map((row,i)=>`<tr class="${i===table.referenceRow?'comparison-reference':''}">${row.map((cell,j)=>j===0?`<th scope="row">${im(t(String(cell)))}${i===table.referenceRow?`<small>${t('Reference case')}</small>`:''}</th>`:`<td>${im(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${table.formula?`<div class="image-formula comparison-formula"><strong>${t('Related formula')}</strong><div class="math-expr">${formatMathExpr(table.formula)}</div>${table.formulaSymbols?`<p>${im(table.formulaSymbols)}</p>`:''}</div>`:''}<p class="comparison-insight">${im(t(table.insight))}</p><small class="comparison-source">${t('Source')}: ${safe(table.source)}</small></article>`).join('');
 }
 function renderComparisons(project){
  const tables=project.comparisons;if(!Array.isArray(tables)||!tables.length)return '';

@@ -103,3 +103,19 @@ main.project-detail .toc-link{font-size:14px}
 main.project-detail .toc-link.toc-sub{font-size:13px}
 main.project-detail .skills-line{font-size:16px}
 .tool{font-size:12px}
+
+/* Publication-style math typography (pure CSS, CSP-safe, light & dark themes) */
+.math-expr{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",Georgia,"Times New Roman",serif;font-size:1.12rem;line-height:2.05;letter-spacing:.01em;color:var(--ink);padding:.65rem .95rem;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--bg));border-radius:0 8px 8px 0;text-align:left;overflow-x:auto;overflow-wrap:normal}
+.formula-expression.math-expr{margin:.2rem 0 .85rem;padding:.75rem 1rem}
+.image-formula .math-expr{margin:.3rem 0 .45rem;border-left:0;background:transparent;padding:.25rem 0}
+.image-formula{border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--accent) 5%,var(--bg))}
+.math-sep{display:inline-block;width:1.6rem}
+.math-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .22em;line-height:1.25;font-size:.96em}
+.math-num{padding:0 .28em .08em;border-bottom:1.25px solid currentColor}
+.math-den{padding:.08em .28em 0}
+.math-sqrt{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .12em}
+.math-rad{font-size:1.24em;line-height:1;padding-right:.04em}
+.math-radicand{border-top:1.25px solid currentColor;padding:.08em .22em 0 .14em}
+main.project-detail sub,main.project-detail sup,.project-card sub,.project-card sup,.comparison-block sub,.comparison-block sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline;font-style:normal;font-weight:inherit}
+main.project-detail sub,.project-card sub,.comparison-block sub{bottom:-.24em}
+main.project-detail sup,.project-card sup,.comparison-block sup{top:-.44em}
