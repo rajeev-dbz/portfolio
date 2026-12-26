@@ -8,8 +8,10 @@ function formatInlineMath(value){
 function formatMathExpr(value){
  return String(value??'').split(/;\s+/).map(part=>part.trim()).filter(Boolean).map(part=>{
   let s=formatInlineMath(part);
-  for(let i=0;i<4&&s.includes('\\frac{');i++){s=s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,'<span class="math-frac"><span class="math-num">$1</span><span class="math-den">$2</span></span>');}
-  for(let i=0;i<4&&s.includes('\\sqrt{');i++){s=s.replace(/\\sqrt\{([^{}]+)\}/g,'<span class="math-sqrt"><span class="math-rad">√</span><span class="math-radicand">$1</span></span>');}
+  for(let i=0;i<5&&(s.includes('\\frac{')||s.includes('\\sqrt{'));i++){
+   s=s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,'<span class="math-frac"><span class="math-num">$1</span><span class="math-den">$2</span></span>');
+   s=s.replace(/\\sqrt\{([^{}]+)\}/g,'<span class="math-sqrt"><span class="math-rad">√</span><span class="math-radicand">$1</span></span>');
+  }
   s=s.replace(/([A-Za-zΔστρμλε])_([A-Za-z0-9,]+)/g,'$1<sub>$2</sub>');
   s=s.replace(/ - /g,' − ');
   return `<div class="math-line">${s}</div>`;
