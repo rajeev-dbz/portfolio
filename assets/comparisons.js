@@ -3,6 +3,7 @@ function formatInlineMath(value){
  let s=comparisonSafe(value);
  for(let i=0;i<3&&s.includes('_{');i++)s=s.replace(/_{([^{}]+)}/g,'<sub>$1</sub>');
  for(let i=0;i<3&&s.includes('^{');i++)s=s.replace(/\^{([^{}]+)}/g,'<sup>$1</sup>');
+ s=s.replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>');
  return s;
 }
 function formatMathExpr(value){
