@@ -120,3 +120,5 @@ main.project-detail .skills-line{font-size:16px}
 main.project-detail sub,main.project-detail sup,.project-card sub,.project-card sup,.comparison-block sub,.comparison-block sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline;font-style:normal;font-weight:inherit}
 main.project-detail sub,.project-card sub,.comparison-block sub{bottom:-.24em}
 main.project-detail sup,.project-card sup,.comparison-block sup{top:-.44em}
+.inline-file{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace;font-style:italic;font-size:.9em;letter-spacing:-.01em;padding:.06em .34em;border-radius:5px;background:color-mix(in srgb,var(--navy) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--line) 85%,transparent);color:var(--ink);overflow-wrap:anywhere}
+html[data-theme=dark] .inline-file{background:color-mix(in srgb,#9ec5e6 12%,var(--bg));border-color:color-mix(in srgb,var(--line) 95%,transparent);color:#d9ebf8}
